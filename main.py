@@ -1,5 +1,7 @@
+
 import sys
 from elephant_classification.pipeline.stage_01_data_ingestion import DataIngestionTrainingPipeline
+from elephant_classification.pipeline.stage_02_data_validation import DataValidationTrainingPipeline
 from elephant_classification.logging.logger import logging
 from elephant_classification.exception.exception import ElephantClassificationException
 
@@ -18,6 +20,18 @@ if __name__ == "__main__":
         logging.info(f">>>>>> stage {STAGE_NAME} completed <<<<<<\n\nx==========x")
 
         print(data_ingestion_artifact)
+
+        # ---------------------- Data Validation ---------------------- #
+        STAGE_NAME = "Data Validation stage"
+
+        logging.info(f">>>>>> stage {STAGE_NAME} started <<<<<<")
+
+        data_validation = DataValidationTrainingPipeline()
+        data_validation_artifact = data_validation.main(data_ingestion_artifact)
+
+        logging.info(f">>>>>> stage {STAGE_NAME} completed <<<<<<\n\nx==========x")
+
+        print(data_validation_artifact)
 
     except Exception as e:
         logging.exception(e)

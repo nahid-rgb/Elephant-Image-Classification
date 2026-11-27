@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Any
 
 @dataclass
 class DataIngestionArtifact:
@@ -20,3 +21,17 @@ class DataValidationArtifact:
     validation_status: bool
     valid_train_file_path: str
     valid_test_file_path: str
+
+
+@dataclass
+class DataTransformationArtifact:
+    """
+    Store the TensorFlow datasets created during data transformation.
+    Any for the dataset types so this file does not need to import TensorFlow just for type annotations.
+    Any means that a variable can contain any type of object.
+    """
+    train_dataset: Any
+    val_dataset: Any
+    test_dataset: Any
+    class_names: list
+    class_to_index: dict

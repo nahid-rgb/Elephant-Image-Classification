@@ -5,6 +5,7 @@ from elephant_classification.pipeline.stage_03_data_transformation import DataTr
 from elephant_classification.logging.logger import logging
 from elephant_classification.exception.exception import ElephantClassificationException
 
+from elephant_classification.pipeline.stage_04_prepare_base_model import PrepareBaseModelTrainingPipeline
 
 # Execute the complete pipeline only when main.py is run directly
 if __name__ == "__main__":
@@ -44,6 +45,19 @@ if __name__ == "__main__":
         logging.info(f">>>>>> stage {STAGE_NAME} completed <<<<<<\n\nx==========x")
 
         print(data_transformation_artifact)
+
+        # ---------------------- Prepare Base Model ---------------------- #
+        STAGE_NAME = "Prepare Base Model stage"
+
+        logging.info(f">>>>>> stage {STAGE_NAME} started <<<<<<")
+
+        # No previous artifact is passed because this stage only prepares model architectures.
+        prepare_base_model = PrepareBaseModelTrainingPipeline()
+        prepare_base_model_artifact = prepare_base_model.main()
+
+        logging.info(f">>>>>> stage {STAGE_NAME} completed <<<<<<\n\nx==========x")
+
+        print(prepare_base_model_artifact)
 
     except Exception as e:
         logging.exception(e)

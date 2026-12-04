@@ -20,6 +20,11 @@ BASE_MODEL_FILE_NAME: str = "base_model.keras"
 MODEL_FILE_NAME: str = "model.keras"
 FINAL_MODEL_DIR_NAME: str = "final_model"
 
+# Prepared model file names
+CUSTOM_CNN_MODEL_FILE_NAME: str = "custom_cnn.keras"
+EFFICIENTNETV2B0_MODEL_FILE_NAME: str = "efficientnetv2b0.keras"
+MOBILENETV3LARGE_MODEL_FILE_NAME: str = "mobilenetv3large.keras"
+
 # Data Ingestion related constants
 DATASET_DIR_NAME: str = "dataset"
 

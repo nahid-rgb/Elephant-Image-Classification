@@ -131,32 +131,33 @@ class DataTransformationConfig:
 
 class PrepareBaseModelConfig:
     """
-    Create all configuration paths and settings required for preparing the base model.
-
-    This class defines:
-    - Where the pretrained base model will be saved.
-
-    Example:
-        artifacts/
-            11_17_2026_15_30_45/
-                prepare_base_model/
-                    base_model.keras
+    Create configuration paths for saving all three prepared models.
     """
 
     def __init__(self, training_pipeline_config: TrainingPipelineConfig):
 
-        # Root folder for preparing the base model
-        # artifacts/11_17_2026_15_30_45/prepare_base_model
+        # Root folder for preparing the base models
         self.prepare_base_model_dir: str = os.path.join(
             training_pipeline_config.artifact_dir,
             training_pipeline.PREPARE_BASE_MODEL_DIR_NAME
         )
 
-        # Path where the pretrained base model will be saved
-        # artifacts/11_17_2026_15_30_45/prepare_base_model/base_model.keras
-        self.base_model_path: str = os.path.join(
+        # Path for saving the Custom CNN model
+        self.custom_cnn_model_path: str = os.path.join(
             self.prepare_base_model_dir,
-            training_pipeline.BASE_MODEL_FILE_NAME
+            training_pipeline.CUSTOM_CNN_MODEL_FILE_NAME
+        )
+
+        # Path for saving the EfficientNetV2B0 model
+        self.efficientnetv2b0_model_path: str = os.path.join(
+            self.prepare_base_model_dir,
+            training_pipeline.EFFICIENTNETV2B0_MODEL_FILE_NAME
+        )
+
+        # Path for saving the MobileNetV3Large model
+        self.mobilenetv3large_model_path: str = os.path.join(
+            self.prepare_base_model_dir,
+            training_pipeline.MOBILENETV3LARGE_MODEL_FILE_NAME
         )
 
 

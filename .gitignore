@@ -41,3 +41,5 @@ build/
 dist/
 *.egg-info/
 
+# Experimental prepared models
+research/*.keras

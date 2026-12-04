@@ -35,3 +35,13 @@ class DataTransformationArtifact:
     test_dataset: Any
     class_names: list
     class_to_index: dict
+
+
+@dataclass
+class PrepareBaseModelArtifact:
+    """
+    Store the paths of the three prepared models.
+    """
+    custom_cnn_model_path: str
+    efficientnetv2b0_model_path: str
+    mobilenetv3large_model_path: str    
